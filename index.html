@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gomathi Private Limited — Wholesale Bakery &amp; Online Ordering</title>
+<meta name="description" content="Gomathi Private Limited supplies fresh-baked breads, pastries and cakes to cafes, hotels and retailers. Place your business order online.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ========================================================
+     TOKENS
+  ======================================================== */
+  :root{
+    --brown-dark:#2A160C;
+    --brown:#4A2A16;
+    --brown-soft:#6B4226;
+    --gold:#C6883B;
+    --gold-light:#E4B168;
+    --rust:#9B3F20;
+    --cream:#F6EFE1;
+    --cream-2:#EFE4CC;
+    --paper:#FBF7EE;
+    --sage:#6E7B4C;
+    --ink:#221208;
+    --ink-soft:#513423;
+    --line: rgba(34,18,8,0.14);
+
+    --display: "Fraunces", Georgia, serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "Space Mono", "Courier New", monospace;
+
+    --radius: 6px;
+    --container: 1180px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  button{ font-family:inherit; }
+
+  h1,h2,h3,h4{
+    font-family:var(--display);
+    font-weight:600;
+    color:var(--brown-dark);
+    margin:0 0 0.5em;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    color:var(--rust);
+    display:inline-flex;
+    align-items:center;
+    gap:0.6em;
+    margin-bottom:1em;
+    font-weight:700;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:2px;
+    background:var(--rust);
+    display:inline-block;
+  }
+
+  .container{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  section{ position:relative; }
+
+  :focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  /* ========================================================
+     HEADER
+  ======================================================== */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(251,247,238,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 28px;
+    max-width:var(--container);
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+  }
+  .brand-mark{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--brown-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-mark svg{ width:24px; height:24px; }
+  .brand-text{ font-family:var(--display); line-height:1.1; }
+  .brand-text strong{ display:block; font-size:1.18rem; color:var(--brown-dark); font-weight:700; }
+  .brand-text span{ display:block; font-family:var(--mono); font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); margin-top:2px; }
+
+  nav.main-nav{ display:flex; align-items:center; gap:36px; }
+  nav.main-nav a{
+    text-decoration:none;
+    font-size:0.94rem;
+    font-weight:600;
+    color:var(--ink-soft);
+    position:relative;
+    padding:4px 0;
+  }
+  nav.main-nav a:hover{ color:var(--brown-dark); }
+  nav.main-nav a::after{
+    content:"";
+    position:absolute; left:0; bottom:-2px;
+    width:0; height:2px; background:var(--rust);
+    transition:width .2s ease;
+  }
+  nav.main-nav a:hover::after{ width:100%; }
+
+  .nav-cta{
+    background:var(--brown-dark);
+    color:var(--cream) !important;
+    padding:11px 20px;
+    border-radius:var(--radius);
+    font-weight:700 !important;
+    font-size:0.86rem !important;
+  }
+  .nav-cta::after{ display:none; }
+  .nav-cta:hover{ background:var(--rust); }
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:40px;
+    height:40px;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:"";
+    display:block;
+    width:22px;
+    height:2px;
+    background:var(--brown-dark);
+    position:relative;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .nav-toggle span::before{ position:absolute; top:-7px; }
+  .nav-toggle span::after{ position:absolute; top:7px; }
+  .nav-toggle[aria-expanded="true"] span{ background:transparent; }
+  .nav-toggle[aria-expanded="true"] span::before{ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span::after{ transform:translateY(-7px) rotate(-45deg); }
+
+  /* ========================================================
+     HERO
+  ======================================================== */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(198,136,59,0.28), transparent 60%),
+      var(--brown-dark);
+    color:var(--cream);
+    padding:88px 0 64px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    color:var(--cream);
+    font-size:clamp(2.3rem, 4.2vw, 3.6rem);
+    margin-bottom:0.4em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold-light);
+  }
+  .hero-lede{
+    font-size:1.08rem;
+    color:rgba(246,239,225,0.82);
+    max-width:46ch;
+    margin-bottom:2em;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:2.6em; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    border-radius:var(--radius);
+    font-weight:700;
+    font-size:0.95rem;
+    text-decoration:none;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--gold); color:var(--brown-dark); }
+  .btn-primary:hover{ background:var(--gold-light); }
+  .btn-ghost{ border-color:rgba(246,239,225,0.4); color:var(--cream); }
+  .btn-ghost:hover{ border-color:var(--cream); }
+  .btn-dark{ background:var(--brown-dark); color:var(--cream); }
+  .btn-dark:hover{ background:var(--rust); }
+  .btn-block{ width:100%; justify-content:center; }
+
+  .hero-stats{ display:flex; gap:34px; flex-wrap:wrap; }
+  .hero-stats div strong{
+    display:block; font-family:var(--display); font-size:1.7rem; color:var(--gold-light);
+  }
+  .hero-stats div span{
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:rgba(246,239,225,0.65);
+  }
+
+  /* Signature element: the order docket / bakery ticket */
+  .docket{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:10px;
+    padding:26px 26px 22px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+    transform:rotate(2.5deg);
+    position:relative;
+    font-family:var(--mono);
+  }
+  .docket::before{
+    content:"";
+    position:absolute;
+    top:-10px; left:16px; right:16px; height:20px;
+    background-image:radial-gradient(circle 6px, var(--brown-dark) 98%, transparent 100%);
+    background-size:22px 20px;
+    background-repeat:repeat-x;
+    background-position:top center;
+  }
+  .docket-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    border-bottom:2px dashed var(--line);
+    padding-bottom:14px; margin-bottom:14px;
+  }
+  .docket-head h3{
+    font-family:var(--display); font-size:1.15rem; color:var(--brown-dark); margin:0;
+  }
+  .docket-head .num{ font-size:0.7rem; color:var(--ink-soft); }
+  .docket-stamp{
+    border:2.5px solid var(--sage);
+    color:var(--sage);
+    font-weight:700;
+    font-size:0.62rem;
+    letter-spacing:0.1em;
+    padding:5px 9px;
+    border-radius:3px;
+    transform:rotate(-8deg);
+    white-space:nowrap;
+  }
+  .docket-row{
+    display:flex; justify-content:space-between;
+    font-size:0.84rem; padding:7px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .docket-row:last-of-type{ border-bottom:none; }
+  .docket-foot{
+    margin-top:14px; padding-top:14px; border-top:2px dashed var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .docket-foot .total strong{ font-family:var(--display); font-size:1.3rem; color:var(--rust); }
+  .docket-foot .total span{ display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); }
+
+  /* ========================================================
+     TRUST STRIP
+  ======================================================== */
+  .trust-strip{
+    background:var(--cream-2);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+  }
+  .trust-row{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px 32px;
+    font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft); letter-spacing:0.02em;
+  }
+  .trust-row span{ display:flex; align-items:center; gap:8px; }
+  .trust-row span::before{ content:"—"; color:var(--rust); font-weight:700; }
+
+  /* ========================================================
+     SECTION SHARED
+  ======================================================== */
+  .section{ padding:96px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .section-head p{ font-size:1.05rem; color:var(--ink-soft); }
+  .section-alt{ background:var(--cream); }
+
+  /* ========================================================
+     PRODUCT DOCKET CARDS
+  ======================================================== */
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .p-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:24px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    opacity:0;
+    transform:translateY(18px);
+  }
+  .p-card.in-view{ opacity:1; transform:translateY(0); }
+  .p-card:hover{ transform:translateY(-6px); box-shadow:0 22px 40px -22px rgba(42,22,12,0.35); }
+  .p-card-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+  .p-card-icon{
+    width:46px; height:46px; border-radius:50%;
+    background:var(--cream-2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .p-card-icon svg{ width:24px; height:24px; }
+  .p-card-batch{ font-family:var(--mono); font-size:0.66rem; color:var(--sage); border:1px solid var(--sage); border-radius:3px; padding:3px 7px; }
+  .p-card h3{ font-size:1.15rem; margin-bottom:6px; }
+  .p-card p{ font-size:0.92rem; color:var(--ink-soft); margin:0 0 14px; }
+  .p-card ul{ list-style:none; margin:0; padding:0; font-size:0.84rem; color:var(--ink-soft); }
+  .p-card ul li{ padding:5px 0; border-top:1px dashed var(--line); display:flex; justify-content:space-between; }
+  .p-card ul li:first-child{ border-top:none; }
+  .p-card ul li span:last-child{ font-family:var(--mono); color:var(--brown-dark); font-weight:700; }
+
+  /* ========================================================
+     ABOUT
+  ======================================================== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-photo{
+    background:var(--brown-dark);
+    border-radius:10px;
+    aspect-ratio:4/5;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:flex-end;
+  }
+  .about-photo .weave{
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(45deg, rgba(198,136,59,0.18) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(-45deg, rgba(198,136,59,0.12) 0 2px, transparent 2px 26px);
+  }
+  .about-photo-tag{
+    position:relative; z-index:1;
+    margin:22px; padding:16px 18px;
+    background:rgba(251,247,238,0.94);
+    border-radius:8px;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--ink);
+  }
+  .about-photo-tag strong{ display:block; font-family:var(--display); font-size:1.1rem; color:var(--brown-dark); }
+
+  .about-copy p{ color:var(--ink-soft); margin-bottom:1.1em; }
+  .about-copy p:first-of-type::first-letter{
+    font-family:var(--display);
+    font-size:3.2rem;
+    color:var(--rust);
+    float:left;
+    line-height:0.8;
+    padding-right:10px;
+    padding-top:6px;
+  }
+
+  .value-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:32px;
+  }
+  .value-item{ border-top:2px solid var(--rust); padding-top:12px; }
+  .value-item h4{ font-size:1rem; margin-bottom:4px; }
+  .value-item p{ font-size:0.86rem; color:var(--ink-soft); margin:0; }
+
+  /* ========================================================
+     STATS BAND
+  ======================================================== */
+  .stats-band{
+    background:var(--brown-dark);
+    color:var(--cream);
+    padding:64px 0;
+  }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+  .stats-grid strong{ display:block; font-family:var(--display); font-size:2.4rem; color:var(--gold-light); }
+  .stats-grid span{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:rgba(246,239,225,0.7); }
+
+  /* ========================================================
+     PROCESS / HOW ORDERING WORKS
+  ======================================================== */
+  .process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    counter-reset:step;
+    position:relative;
+  }
+  .process-grid::before{
+    content:"";
+    position:absolute; top:26px; left:8%; right:8%; height:2px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px);
+    z-index:0;
+  }
+  .step{ position:relative; z-index:1; padding:0 16px; text-align:left; }
+  .step-num{
+    counter-increment:step;
+    width:52px; height:52px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-weight:700; color:var(--rust);
+    margin-bottom:18px;
+  }
+  .step-num::before{ content: counter(step, decimal-leading-zero); }
+  .step h4{ font-size:1.02rem; margin-bottom:6px; }
+  .step p{ font-size:0.86rem; color:var(--ink-soft); margin:0; }
+
+  /* ========================================================
+     CTA BANNER
+  ======================================================== */
+  .cta-banner{
+    background:linear-gradient(120deg, var(--rust), var(--brown-dark));
+    color:var(--cream);
+    border-radius:12px;
+    padding:56px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  .cta-banner h2{ color:var(--cream); margin-bottom:0.3em; font-size:clamp(1.5rem,3vw,2.1rem); }
+  .cta-banner p{ margin:0; color:rgba(246,239,225,0.82); max-width:46ch; }
+
+  /* ========================================================
+     CONTACT
+  ======================================================== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .contact-info-card{
+    background:var(--brown-dark);
+    color:var(--cream);
+    border-radius:10px;
+    padding:34px;
+  }
+  .contact-info-card h3{ color:var(--cream); font-size:1.2rem; }
+  .hours-table{ width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:0.9rem; }
+  .hours-table tr{ border-bottom:1px solid rgba(246,239,225,0.15); }
+  .hours-table td{ padding:9px 0; }
+  .hours-table td:last-child{ text-align:right; font-family:var(--mono); color:var(--gold-light); }
+  .contact-detail{ display:flex; gap:12px; align-items:flex-start; margin-bottom:16px; font-size:0.92rem; color:rgba(246,239,225,0.85); }
+  .contact-detail svg{ flex-shrink:0; width:20px; height:20px; margin-top:2px; color:var(--gold-light); }
+
+  form.contact-form{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:32px;
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:0.82rem; font-weight:600; margin-bottom:6px; color:var(--ink-soft); }
+  .field input, .field select, .field textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:var(--body);
+    font-size:0.95rem;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(198,136,59,0.22);
+  }
+  .field textarea{ resize:vertical; min-height:110px; }
+  .field.error input, .field.error select, .field.error textarea{ border-color:var(--rust); }
+  .field-error{ display:none; font-size:0.78rem; color:var(--rust); margin-top:5px; font-weight:600; }
+  .field.error .field-error{ display:block; }
+
+  .form-status{
+    display:none;
+    margin-top:16px;
+    padding:13px 16px;
+    border-radius:6px;
+    font-size:0.9rem;
+    font-weight:600;
+  }
+  .form-status.show{ display:block; }
+  .form-status.ok{ background:rgba(110,123,76,0.15); color:var(--sage); border:1px solid var(--sage); }
+  .form-status.bad{ background:rgba(155,63,32,0.1); color:var(--rust); border:1px solid var(--rust); }
+
+  /* ========================================================
+     FOOTER
+  ======================================================== */
+  footer.site{
+    background:var(--brown-dark);
+    color:rgba(246,239,225,0.65);
+    padding:48px 0 26px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:32px;
+    border-bottom:1px solid rgba(246,239,225,0.14);
+  }
+  .footer-brand p{ font-size:0.88rem; max-width:34ch; margin-top:12px; }
+  footer.site h5{
+    font-family:var(--mono); text-transform:uppercase; letter-spacing:0.1em; font-size:0.7rem;
+    color:var(--gold-light); margin:0 0 14px;
+  }
+  footer.site ul{ list-style:none; padding:0; margin:0; }
+  footer.site li{ margin-bottom:10px; }
+  footer.site a{ text-decoration:none; color:inherit; font-size:0.88rem; }
+  footer.site a:hover{ color:var(--gold-light); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    padding-top:22px; font-size:0.78rem;
+  }
+
+  /* ========================================================
+     RESPONSIVE
+  ======================================================== */
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .docket{ max-width:420px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .product-grid{ grid-template-columns:repeat(2,1fr); }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); gap:32px; }
+    .process-grid{ grid-template-columns:repeat(2,1fr); row-gap:36px; }
+    .process-grid::before{ display:none; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  @media (max-width: 720px){
+    nav.main-nav{
+      position:fixed; top:73px; left:0; right:0; bottom:0;
+      background:var(--paper);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:28px;
+      gap:22px;
+      transform:translateX(100%);
+      transition:transform .25s ease;
+      overflow-y:auto;
+    }
+    nav.main-nav.open{ transform:translateX(0); }
+    nav.main-nav a{ font-size:1.1rem; }
+    .nav-toggle{ display:flex; }
+    .nav-cta{ order:99; }
+
+    .product-grid{ grid-template-columns:1fr; }
+    .form-row{ grid-template-columns:1fr; }
+    .cta-banner{ padding:34px; text-align:center; justify-content:center; }
+    .footer-grid{ grid-template-columns:1fr; gap:28px; }
+    .process-grid{ grid-template-columns:1fr; }
+    .section{ padding:64px 0; }
+    .hero{ padding:56px 0 44px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="#home" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 11c0-3.9 3.6-7 8-7s8 3.1 8 7" stroke="#F6EFE1" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M3 11h18l-1.4 8.2a2 2 0 0 1-2 1.8H6.4a2 2 0 0 1-2-1.8L3 11Z" stroke="#F6EFE1" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8 11V9.5M12 11V8.5M16 11V9.5" stroke="#F6EFE1" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Gomathi</strong>
+        <span>Private Limited · Wholesale Bakery</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Start Online Order</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Wholesale &amp; Business Supply</p>
+        <h1>Fresh batches, <em>baked to your business's schedule.</em></h1>
+        <p class="hero-lede">Gomathi Private Limited bakes bread, pastries and cakes to order for cafés, hotels, canteens and retail counters — placed online, confirmed in minutes, delivered on your timetable.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start Online Order</a>
+          <a href="#products" class="btn btn-ghost">View Product Range</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>24 hrs</strong><span>Order-to-bake window</span></div>
+          <div><strong>6 days</strong><span>Weekly delivery runs</span></div>
+          <div><strong>No MOQ</strong><span>Lock-in for new accounts</span></div>
+        </div>
+      </div>
+
+      <div class="docket">
+        <div class="docket-head">
+          <div>
+            <h3>Order Docket</h3>
+            <div class="num">Account #GB-2291</div>
+          </div>
+          <span class="docket-stamp">BAKED&nbsp;TODAY</span>
+        </div>
+        <div class="docket-row"><span>Milk Bread Loaves</span><span>40 units</span></div>
+        <div class="docket-row"><span>Butter Croissants</span><span>120 units</span></div>
+        <div class="docket-row"><span>Assorted Cookies (kg)</span><span>15 kg</span></div>
+        <div class="docket-row"><span>Celebration Cake, 1kg</span><span>6 units</span></div>
+        <div class="docket-foot">
+          <div class="total">
+            <span>Status</span>
+            <strong>Confirmed</strong>
+          </div>
+          <span class="docket-stamp" style="border-color:var(--gold); color:var(--gold);">DISPATCH&nbsp;06:30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <div class="trust-strip">
+    <div class="container trust-row">
+      <span>Cafés &amp; coffee shops</span>
+      <span>Hotels &amp; banquet kitchens</span>
+      <span>Staff canteens</span>
+      <span>Retail bakery counters</span>
+      <span>Event caterers</span>
+    </div>
+  </div>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Product Range</p>
+        <h2>Built for kitchens that can't afford an off day</h2>
+        <p>Every line is priced and packed for volume — by the tray, the kilogram or the case — with the same recipe and finish every single batch.</p>
+      </div>
+
+      <div class="product-grid">
+
+        <div class="p-card">
+          <div class="p-card-top">
+            <span class="p-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/><path d="M4 12h16l-1.2 6.5A2 2 0 0 1 16.8 20H7.2a2 2 0 0 1-2-1.5L4 12Z" stroke="#4A2A16" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="p-card-batch">Daily bake</span>
+          </div>
+          <h3>Breads &amp; Loaves</h3>
+          <p>Milk bread, multigrain, sourdough and dinner rolls, proofed and baked fresh each morning.</p>
+          <ul>
+            <li><span>Milk Bread Loaf</span><span>₹58 / unit</span></li>
+            <li><span>Multigrain Loaf</span><span>₹72 / unit</span></li>
+            <li><span>Dinner Rolls (pack of 12)</span><span>₹96 / pack</span></li>
+          </ul>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-top">
+            <span class="p-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 15c4-6 14-6 18 0" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/><path d="M5 15c1-2 2-3 2-5M12 15c.6-2.4.6-4 0-6M19 15c-1-2-2-3-2-5" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="p-card-batch">Daily bake</span>
+          </div>
+          <h3>Pastries &amp; Croissants</h3>
+          <p>Laminated dough finished on-site the morning of delivery, so lamination stays crisp at the counter.</p>
+          <ul>
+            <li><span>Butter Croissant</span><span>₹42 / unit</span></li>
+            <li><span>Chocolate Danish</span><span>₹55 / unit</span></li>
+            <li><span>Puff Pastry Sheets</span><span>₹140 / kg</span></li>
+          </ul>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-top">
+            <span class="p-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20V12a8 8 0 0 1 16 0v8" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/><path d="M2 20h20M9 9.5V6M15 9.5V6" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="p-card-batch">48-hr lead time</span>
+          </div>
+          <h3>Cakes &amp; Celebration Bakes</h3>
+          <p>Custom sizes and finishes for hotel banquets, events and retail display cabinets.</p>
+          <ul>
+            <li><span>Classic Cake, 1kg</span><span>₹650 / unit</span></li>
+            <li><span>Cupcakes (box of 6)</span><span>₹210 / box</span></li>
+            <li><span>Custom Tiered Cake</span><span>On quote</span></li>
+          </ul>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-top">
+            <span class="p-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="9" r="1.4" fill="#4A2A16"/><circle cx="15" cy="8" r="1.2" fill="#4A2A16"/><circle cx="12" cy="14" r="1.2" fill="#4A2A16"/><path d="M4 18c1.6-8 14.4-8 16 0" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="p-card-batch">Long shelf life</span>
+          </div>
+          <h3>Cookies &amp; Biscuits</h3>
+          <p>Sold by weight for cafés and gifting counters, with a shelf life built for slower turnover.</p>
+          <ul>
+            <li><span>Butter Cookies</span><span>₹280 / kg</span></li>
+            <li><span>Oat &amp; Raisin</span><span>₹260 / kg</span></li>
+            <li><span>Assorted Tin (1kg)</span><span>₹340 / tin</span></li>
+          </ul>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-top">
+            <span class="p-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v3M6 6l2 2M18 6l-2 2" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/><path d="M4 20c0-5.5 3.6-9 8-9s8 3.5 8 9" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/><path d="M2 20h20" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="p-card-batch">Daily bake</span>
+          </div>
+          <h3>Savoury &amp; Snacks</h3>
+          <p>Buns, puffs and quiches for canteens and quick-service counters that need volume, not fuss.</p>
+          <ul>
+            <li><span>Vegetable Puff</span><span>₹35 / unit</span></li>
+            <li><span>Cheese Bun</span><span>₹48 / unit</span></li>
+            <li><span>Mini Quiche (box of 8)</span><span>₹320 / box</span></li>
+          </ul>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-top">
+            <span class="p-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="18" height="13" rx="1.5" stroke="#4A2A16" stroke-width="1.6"/><path d="M3 11h18M8 7V4h8v3" stroke="#4A2A16" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="p-card-batch">Custom brief</span>
+          </div>
+          <h3>Private Label &amp; Bulk Contracts</h3>
+          <p>Own-brand packaging and standing weekly orders for retail chains and hotel groups.</p>
+          <ul>
+            <li><span>Setup &amp; recipe trial</span><span>On quote</span></li>
+            <li><span>Standing weekly order</span><span>Contract rate</span></li>
+            <li><span>Custom packaging</span><span>On quote</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section section-alt" id="about">
+    <div class="container about-grid">
+      <div class="about-photo">
+        <div class="weave"></div>
+        <div class="about-photo-tag">
+          <strong>Since day one</strong>
+          Every batch signed off by the same kitchen that started it.
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="eyebrow">Our Story</p>
+        <h2>We started by baking for one café. We never stopped thinking like one.</h2>
+        <p>Gomathi Private Limited began as a small neighbourhood bakery filling a single standing order for a café that needed bread it could rely on, every morning, without exception. That one relationship set the terms for everything we've built since: show up on time, bake the same recipe the same way, and answer the phone when a kitchen is short a tray at 7am.</p>
+        <p>We're still a bakery first. But the business around it grew to match what our partners actually needed — batch tracking on every docket, ordering that doesn't require a phone call, and a delivery schedule built around service hours instead of ours. We now supply cafés, hotel kitchens, staff canteens and retail counters who treat us less like a vendor and more like the pastry section of their own kitchen.</p>
+        <p>What hasn't changed is the standard for what leaves the oven. We're different because we never split off a "wholesale" recipe from the good one — the loaf a five-star banquet kitchen plates is the same loaf we started with, just baked at a scale that keeps a hundred counters stocked instead of one.</p>
+
+        <div class="value-strip">
+          <div class="value-item">
+            <h4>Same recipe, any scale</h4>
+            <p>No separate "bulk" formulation — consistency is the product.</p>
+          </div>
+          <div class="value-item">
+            <h4>Built around your hours</h4>
+            <p>Delivery windows set to your service times, not our convenience.</p>
+          </div>
+          <div class="value-item">
+            <h4>A kitchen, not a call centre</h4>
+            <p>Every account has a baker who knows the order, not a ticket queue.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <div class="stats-band">
+    <div class="container stats-grid">
+      <div><strong>120+</strong><span>Business accounts served</span></div>
+      <div><strong>35+</strong><span>Products on the order sheet</span></div>
+      <div><strong>6</strong><span>Delivery routes daily</span></div>
+      <div><strong>04:00</strong><span>First batch out of the oven</span></div>
+    </div>
+  </div>
+
+  <!-- ============ HOW ORDERING WORKS ============ -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">How Online Ordering Works</p>
+        <h2>From order sheet to delivery dock</h2>
+      </div>
+      <div class="process-grid">
+        <div class="step">
+          <div class="step-num"></div>
+          <h4>Set up your account</h4>
+          <p>Tell us your business type and typical volumes through the contact form.</p>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <h4>Get your order sheet</h4>
+          <p>We send pricing and a standing order template built around your usual list.</p>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <h4>Order online, any time</h4>
+          <p>Adjust quantities and place orders ahead of your delivery cut-off.</p>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <h4>Delivered to schedule</h4>
+          <p>Fresh stock arrives inside your chosen window, docket attached.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Ready to stock fresh, every single day?</h2>
+          <p>Set up a business account and place your first online order — most new accounts are baking within 48 hours.</p>
+        </div>
+        <a href="#contact" class="btn btn-primary">Start Online Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>Talk to us about your order</h2>
+        <p>Send over your business details and typical order and we'll come back with pricing and next steps.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Business Hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>6:00 AM – 8:00 PM</td></tr>
+            <tr><td>Saturday</td><td>6:00 AM – 6:00 PM</td></tr>
+            <tr><td>Sunday</td><td>7:00 AM – 2:00 PM</td></tr>
+            <tr><td>Order cut-off</td><td>6:00 PM, day prior</td></tr>
+          </table>
+
+          <h3>Reach Us Directly</h3>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.5"/><path d="m4 6 8 7 8-7" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>orders@gomathibakery.example<br>Business enquiries answered within one working day.</span>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Order desk: +91 00000 00000<br>Kitchen &amp; delivery queries, business hours only.</span>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Production kitchen &amp; dispatch dock<br>Address provided on account setup.</span>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="field-business">
+              <label for="businessName">Business name</label>
+              <input type="text" id="businessName" name="businessName" placeholder="e.g. Coral Café">
+              <div class="field-error">Please enter your business name.</div>
+            </div>
+            <div class="field" id="field-contact">
+              <label for="contactPerson">Contact person</label>
+              <input type="text" id="contactPerson" name="contactPerson" placeholder="Your full name">
+              <div class="field-error">Please enter your name.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field" id="field-email">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@business.com">
+              <div class="field-error">Please enter a valid email address.</div>
+            </div>
+            <div class="field" id="field-phone">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="Business phone number">
+              <div class="field-error">Please enter a contact number.</div>
+            </div>
+          </div>
+
+          <div class="field" id="field-type">
+            <label for="businessType">Business type</label>
+            <select id="businessType" name="businessType">
+              <option value="">Select one</option>
+              <option>Café / Coffee shop</option>
+              <option>Hotel / Banquet kitchen</option>
+              <option>Staff canteen</option>
+              <option>Retail bakery counter</option>
+              <option>Event caterer</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field" id="field-message">
+            <label for="message">Your question or estimated order</label>
+            <textarea id="message" name="message" placeholder="Tell us what you'd like to stock and roughly how often."></textarea>
+            <div class="field-error">Please add a short message so we know how to help.</div>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-block">Send Enquiry</button>
+
+          <div class="form-status" id="formStatus" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-text"><strong style="color:var(--cream);">Gomathi Private Limited</strong></span>
+        <p>Wholesale bakery supplying breads, pastries, cakes and savoury bakes to cafés, hotels, canteens and retailers.</p>
+      </div>
+      <div>
+        <h5>Site</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Business</h5>
+        <ul>
+          <li><a href="#contact">Start an online order</a></li>
+          <li><a href="#contact">Request bulk pricing</a></li>
+          <li><a href="#how-it-works">How ordering works</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Gomathi Private Limited. All rights reserved.</span>
+      <span>Baked fresh for businesses, every day.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Footer year */
+  var yearEl = document.getElementById('year');
+  if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
+
+  /* Mobile nav toggle */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+
+  if (navToggle && mainNav) {
+    navToggle.addEventListener('click', function () {
+      var isOpen = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    mainNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* Scroll-reveal for product cards */
+  var cards = document.querySelectorAll('.p-card');
+  if ('IntersectionObserver' in window && cards.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(function (card) { observer.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('in-view'); });
+  }
+
+  /* Contact form validation + fake submit */
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+
+  var validators = {
+    businessName: function (v) { return v.trim().length > 0; },
+    contactPerson: function (v) { return v.trim().length > 0; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); },
+    phone: function (v) { return v.trim().replace(/[^0-9]/g, '').length >= 7; },
+    message: function (v) { return v.trim().length > 0; }
+  };
+
+  var fieldMap = {
+    businessName: 'field-business',
+    contactPerson: 'field-contact',
+    email: 'field-email',
+    phone: 'field-phone',
+    message: 'field-message'
+  };
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var valid = true;
+
+      Object.keys(validators).forEach(function (name) {
+        var input = form.elements[name];
+        var wrapper = document.getElementById(fieldMap[name]);
+        var ok = validators[name](input ? input.value : '');
+        if (!ok) {
+          valid = false;
+          if (wrapper) { wrapper.classList.add('error'); }
+        } else if (wrapper) {
+          wrapper.classList.remove('error');
+        }
+      });
+
+      status.classList.remove('show', 'ok', 'bad');
+
+      if (!valid) {
+        status.textContent = 'Please fix the highlighted fields and try again.';
+        status.classList.add('show', 'bad');
+        return;
+      }
+
+      var name = form.elements['businessName'].value.trim();
+      status.textContent = 'Thanks, ' + name + ' — your enquiry has been recorded. We\'ll be in touch within one working day.';
+      status.classList.add('show', 'ok');
+      form.reset();
+      document.querySelectorAll('.contact-form .field').forEach(function (f) {
+        f.classList.remove('error');
+      });
+    });
+
+    /* Clear individual field error on input */
+    Object.keys(fieldMap).forEach(function (name) {
+      var input = form.elements[name];
+      if (!input) { return; }
+      input.addEventListener('input', function () {
+        var wrapper = document.getElementById(fieldMap[name]);
+        if (wrapper && validators[name](input.value)) {
+          wrapper.classList.remove('error');
+        }
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
